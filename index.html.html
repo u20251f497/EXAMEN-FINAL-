@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Salud</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Controles de estado globales en CSS puro (:checked) -->
+  <input type="radio" name="pantalla" id="nav-p1" class="sr-only" checked>
+  <input type="radio" name="pantalla" id="nav-p2" class="sr-only">
+  <input type="radio" name="pantalla" id="nav-p3" class="sr-only">
+
+  <input type="checkbox" id="toggle-font" class="sr-only">
+  <input type="checkbox" id="toggle-contrast" class="sr-only">
+
+  <div class="app-container">
+
+    <!-- Barra superior fija idéntica en todas las pantallas -->
+    <header class="top-bar">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+          <circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M18 8 C12 14, 12 22, 18 28 C24 22, 24 14, 18 8 Z" fill="currentColor"/>
+          <path d="M10 18 C14 14, 22 14, 26 18" fill="none" stroke="#ffffff" stroke-width="2"/>
+        </svg>
+        <span class="brand-name">Conecta Salud</span>
+      </div>
+
+      <div class="a11y-controls">
+        <label for="toggle-font" class="btn-a11y" role="button" tabindex="0">
+          + Aumentar tamaño de letra
+        </label>
+        <label for="toggle-contrast" class="btn-a11y" role="button" tabindex="0">
+          + Aumentar contraste
+        </label>
+      </div>
+    </header>
+
+    <!-- Selector rápido entre Pantalla Estática (Seg. 2) y Flujo Interactivo (Seg. 3) -->
+    <nav class="screen-switcher" aria-label="Selector de pantalla del prototipo">
+      <label for="nav-p1" class="switch-tab tab-p1">Pantalla 1 (Usuario Rosa)</label>
+      <label for="nav-p2" class="switch-tab tab-p2">Pantalla 2 y 3 (Admin Jorge)</label>
+    </nav>
+
+    <main class="main-content">
+
+      <!-- =========================================================
+           PANTALLA 1: Segmento 2 (Estática)
+           ========================================================= -->
+      <section id="pantalla-1" class="vista" aria-labelledby="saludo-rosa">
+        <div class="welcome-row">
+          <span class="menu-icon" aria-hidden="true">☰</span>
+          <h1 id="saludo-rosa" class="welcome-title">
+            ¡Hola Rosa! <span class="welcome-sub">Bienvenida</span>
+          </h1>
+        </div>
+
+        <div class="action-box">
+          <div class="action-btn-static">REGISTRAR SERVICIO MEDICO</div>
+          <div class="action-btn-static">AGREGAR UNA CITA MEDICA</div>
+          <div class="action-btn-static">VER ACTIVIDADES PREVENTIVAS</div>
+          <div class="action-btn-static">VER PROGRAMAS DE BIENESTAR</div>
+        </div>
+
+        <div class="calendar-section">
+          <h2 class="section-heading">Calendario de citas programadas</h2>
+          <div class="table-responsive">
+            <table class="schedule-table">
+              <thead>
+                <tr>
+                  <th scope="col">Hora</th>
+                  <th scope="col">LUNES</th>
+                  <th scope="col">MARTES</th>
+                  <th scope="col">MIERCOLES</th>
+                  <th scope="col">JUEVES</th>
+                  <th scope="col">VIERNES</th>
+                  <th scope="col">SABADO</th>
+                  <th scope="col" class="col-domingo">DOMINGO</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">7:00</th>
+                  <td></td><td></td><td></td><td></td><td></td><td></td>
+                  <td class="col-domingo"></td>
+                </tr>
+                <tr>
+                  <th scope="row">8:00</th>
+                  <td></td><td></td><td></td><td></td><td></td><td></td>
+                  <td class="col-domingo"></td>
+                </tr>
+                <tr>
+                  <th scope="row">9:00</th>
+                  <td></td><td></td><td></td><td></td><td></td><td></td>
+                  <td class="col-domingo"></td>
+                </tr>
+                <tr>
+                  <th scope="row">10:00</th>
+                  <td></td><td></td><td></td><td></td><td></td><td></td>
+                  <td class="col-domingo"></td>
+                </tr>
+                <tr>
+                  <th scope="row">11:00</th>
+                  <td></td><td></td><td></td><td></td><td></td><td></td>
+                  <td class="col-domingo"></td>
+                </tr>
+                <tr>
+                  <th scope="row">12:00</th>
+                  <td></td><td></td><td></td><td></td><td></td><td></td>
+                  <td class="col-domingo"></td>
+                </tr>
+                <tr>
+                  <th scope="row">13:00</th>
+                  <td></td><td></td><td></td><td></td><td></td><td></td>
+                  <td class="col-domingo"></td>
+                </tr>
+                <tr>
+                  <th scope="row">14:00</th>
+                  <td></td><td></td><td></td><td></td><td></td><td></td>
+                  <td class="col-domingo"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="assistant-bar">
+          <div class="speech-bubble">¡Hola que consulta deseas realizar</div>
+          <div class="bot-avatar" aria-hidden="true">🤖</div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PANTALLA 2: Segmento 3 - Panel Administrador (Interactiva)
+           ========================================================= -->
+      <section id="pantalla-2" class="vista" aria-labelledby="saludo-admin">
+        <div class="welcome-row">
+          <span class="menu-icon" aria-hidden="true">☰</span>
+          <div>
+            <h1 id="saludo-admin" class="welcome-title">¡Hola Administrador Jorge!</h1>
+            <p class="welcome-desc">Bienvenido a la pantalla de administracion</p>
+          </div>
+        </div>
+
+        <div class="admin-panel-box">
+          <h2 class="section-heading">Citas programadas:</h2>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th scope="col">Especialidad</th>
+                  <th scope="col">Doctor</th>
+                  <th scope="col">Paciente</th>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Hora</th>
+                  <th scope="col">Precio</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Cardiología</td>
+                  <td>Dr. Mendoza</td>
+                  <td>Rosa Pérez</td>
+                  <td>14/12</td>
+                  <td>08:30</td>
+                  <td>S/ 80</td>
+                </tr>
+                <tr>
+                  <td>Med. General</td>
+                  <td>Dra. Torres</td>
+                  <td>Luis Gómez</td>
+                  <td>14/12</td>
+                  <td>09:00</td>
+                  <td>S/ 50</td>
+                </tr>
+                <tr>
+                  <td>Pediatría</td>
+                  <td>Dr. Salazar</td>
+                  <td>Ana Ruiz</td>
+                  <td>15/12</td>
+                  <td>10:00</td>
+                  <td>S/ 70</td>
+                </tr>
+                <tr>
+                  <td>Odontología</td>
+                  <td>Dra. Castro</td>
+                  <td>Carlos Díaz</td>
+                  <td>15/12</td>
+                  <td>11:30</td>
+                  <td>S/ 65</td>
+                </tr>
+                <tr>
+                  <td>Dermatología</td>
+                  <td>Dr. Paredes</td>
+                  <td>María Vega</td>
+                  <td>16/12</td>
+                  <td>12:00</td>
+                  <td>S/ 90</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ver-todo-wrap">
+            <span class="ver-todo-tag">Ver todo...</span>
+          </div>
+        </div>
+
+        <div class="editor-section">
+          <h2 class="section-heading">Editor de servicios:</h2>
+          <table class="editor-table">
+            <tbody>
+              <tr>
+                <th scope="row">Doctores</th>
+                <td>
+                  <label for="nav-p3" class="btn-crud btn-add" role="button" tabindex="0">
+                    + AGREGAR
+                  </label>
+                </td>
+                <td>
+                  <span class="btn-crud btn-del">- Eliminar</span>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Especialidades</th>
+                <td>
+                  <span class="btn-crud btn-add-static">+ AGREGAR</span>
+                </td>
+                <td>
+                  <span class="btn-crud btn-del">- Eliminar</span>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Horarios</th>
+                <td>
+                  <span class="btn-crud btn-add-static">+ Agregar</span>
+                </td>
+                <td>
+                  <span class="btn-crud btn-del">- Eliminar</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PANTALLA 3: Continuación - Agregar Doctor (Interactiva)
+           ========================================================= -->
+      <section id="pantalla-3" class="vista" aria-labelledby="titulo-agregar-doc">
+        <h1 id="titulo-agregar-doc" class="section-heading">agregar doctor</h1>
+
+        <form class="doctor-form" action="#" method="get">
+          <div class="form-field">
+            <label for="doc-nombre" class="sr-only">Nombre</label>
+            <input type="text" id="doc-nombre" placeholder="Nombre">
+          </div>
+
+          <div class="form-field">
+            <label for="doc-apellido" class="sr-only">Apellido</label>
+            <input type="text" id="doc-apellido" placeholder="Apellido">
+          </div>
+
+          <div class="form-field">
+            <label for="doc-correo">Correo</label>
+            <input type="email" id="doc-correo">
+          </div>
+
+          <div class="form-field">
+            <label for="doc-numero">Numero</label>
+            <input type="tel" id="doc-numero">
+          </div>
+
+          <div class="form-field">
+            <label for="doc-dni">DNI</label>
+            <input type="text" id="doc-dni" maxlength="8">
+          </div>
+
+          <div class="form-field">
+            <label for="doc-especialidad">Especialidad</label>
+            <select id="doc-especialidad">
+              <option value="cardiologia">Cardiología</option>
+              <option value="general">Medicina General</option>
+              <option value="pediatria">Pediatría</option>
+              <option value="odontologia">Odontología</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="doc-descripcion">Descripcion</label>
+            <textarea id="doc-descripcion" rows="4"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <label for="nav-p2" class="btn-form btn-cancel" role="button" tabindex="0">
+              CANCELAR
+            </label>
+            <label for="nav-p2" class="btn-form btn-save" role="button" tabindex="0">
+              GUARDAR CAMBIOS
+            </label>
+          </div>
+        </form>
+
+        <div class="assistant-bar">
+          <div class="speech-bubble">Ingrese numero de DNI!</div>
+          <div class="bot-avatar" aria-hidden="true">🤖</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

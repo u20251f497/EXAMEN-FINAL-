@@ -1,0 +1,495 @@
+/* =========================================================
+   Paleta 60-30-10 + Variables WCAG
+   - Dominante (60%): #ffffff / #f4f7fa
+   - Secundario (30%): #0b3b75 (Azul Médico)
+   - Acento (10%): #0d9488 (Verde Clínico) y #d97706 (Ámbar)
+   ========================================================= */
+:root {
+  --bg-page: #e6ecf5;
+  --bg-dominant: #ffffff;
+  --bg-subtle: #f4f7fa;
+  --color-secondary: #0b3b75;
+  --color-secondary-dark: #072852;
+  --color-accent: #0d9488;
+  --color-amber: #d97706;
+  --text-main: #0f172a;
+  --text-inverse: #ffffff;
+  --border-color: #94a3b8;
+  --disabled-hatch: repeating-linear-gradient(
+    -45deg,
+    #e2e8f0,
+    #e2e8f0 6px,
+    #cbd5e1 6px,
+    #cbd5e1 12px
+  );
+  --font-size-root: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--font-size-root);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.45;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   Estados Accesibles en Vivo (:checked)
+   ========================================================= */
+#toggle-font:checked ~ .app-container {
+  font-size: 20px;
+}
+
+#toggle-contrast:checked ~ .app-container {
+  --bg-dominant: #000000;
+  --bg-subtle: #000000;
+  --color-secondary: #ffea00;
+  --color-secondary-dark: #ffd000;
+  --color-accent: #ffea00;
+  --color-amber: #ffea00;
+  --text-main: #ffea00;
+  --text-inverse: #000000;
+  --border-color: #ffea00;
+  --disabled-hatch: repeating-linear-gradient(
+    -45deg,
+    #1a1a1a,
+    #1a1a1a 6px,
+    #333300 6px,
+    #333300 12px
+  );
+}
+
+#toggle-font:checked ~ .app-container label[for="toggle-font"],
+#toggle-contrast:checked ~ .app-container label[for="toggle-contrast"] {
+  background-color: var(--color-accent);
+  color: var(--text-inverse);
+  border-color: var(--text-inverse);
+}
+
+/* =========================================================
+   Contenedor Principal y Barra Superior Fija
+   ========================================================= */
+.app-container {
+  width: 100%;
+  max-width: 780px;
+  min-height: 100vh;
+  background-color: var(--bg-dominant);
+  color: var(--text-main);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-secondary);
+  color: var(--text-inverse);
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 3px solid var(--color-accent);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.a11y-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-a11y {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 6px 12px;
+  border: 2px solid var(--text-inverse);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  text-align: center;
+}
+
+/* =========================================================
+   Barra de Cambio de Pantalla (Estática vs Flujo Admin)
+   ========================================================= */
+.screen-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--bg-subtle);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.switch-tab {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  border-right: 1px solid var(--border-color);
+}
+
+#nav-p1:checked ~ .app-container .tab-p1,
+#nav-p2:checked ~ .app-container .tab-p2,
+#nav-p3:checked ~ .app-container .tab-p2 {
+  background-color: var(--color-accent);
+  color: var(--text-inverse);
+}
+
+/* =========================================================
+   Control de Visibilidad de las 3 Pantallas
+   ========================================================= */
+.vista {
+  display: none;
+  padding: 20px 18px 32px;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#nav-p1:checked ~ .app-container #pantalla-1 {
+  display: flex;
+}
+
+#nav-p2:checked ~ .app-container #pantalla-2 {
+  display: flex;
+}
+
+#nav-p3:checked ~ .app-container #pantalla-3 {
+  display: flex;
+}
+
+/* =========================================================
+   Elementos Comunes
+   ========================================================= */
+.welcome-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--color-secondary);
+  border-radius: 6px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--color-secondary);
+  flex-shrink: 0;
+}
+
+.welcome-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.welcome-sub {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-left: 8px;
+}
+
+.welcome-desc {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.section-heading {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+/* =========================================================
+   PANTALLA 1: Botones Estáticos y Calendario
+   ========================================================= */
+.action-box {
+  border: 2px solid var(--color-secondary);
+  border-radius: 10px;
+  padding: 14px;
+  background-color: var(--bg-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.action-btn-static {
+  min-height: 50px;
+  padding: 12px 16px;
+  background-color: var(--bg-dominant);
+  border: 2px solid var(--color-secondary);
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.schedule-table,
+.admin-table,
+.editor-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.schedule-table th,
+.schedule-table td,
+.admin-table th,
+.admin-table td,
+.editor-table th,
+.editor-table td {
+  border: 2px solid var(--border-color);
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.schedule-table thead th,
+.admin-table thead th {
+  background-color: var(--color-secondary);
+  color: var(--text-inverse);
+  font-weight: 700;
+}
+
+.schedule-table tbody th {
+  background-color: var(--bg-subtle);
+  font-weight: 700;
+}
+
+.col-domingo {
+  background: var(--disabled-hatch) !important;
+  color: var(--text-main) !important;
+}
+
+/* =========================================================
+   PANTALLA 2: Panel Administrador Jorge
+   ========================================================= */
+.admin-panel-box {
+  border: 2px solid var(--color-secondary);
+  border-radius: 10px;
+  padding: 14px;
+  background-color: var(--bg-subtle);
+}
+
+.ver-todo-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.ver-todo-tag {
+  padding: 6px 12px;
+  border: 2px solid var(--color-secondary);
+  border-radius: 6px;
+  background-color: var(--bg-dominant);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.editor-table th {
+  text-align: left;
+  padding-left: 12px;
+  background-color: var(--bg-subtle);
+  font-size: 1rem;
+}
+
+.btn-crud {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  user-select: none;
+}
+
+.btn-add {
+  background-color: var(--color-accent);
+  color: var(--text-inverse);
+  border: 2px solid var(--color-accent);
+  cursor: pointer;
+}
+
+.btn-add-static {
+  background-color: var(--bg-dominant);
+  color: var(--color-accent);
+  border: 2px solid var(--color-accent);
+}
+
+.btn-del {
+  background-color: var(--bg-dominant);
+  color: var(--color-amber);
+  border: 2px solid var(--color-amber);
+}
+
+/* =========================================================
+   PANTALLA 3: Formulario Agregar Doctor
+   ========================================================= */
+.doctor-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 2px solid var(--color-secondary);
+  border-radius: 8px;
+  background-color: var(--bg-dominant);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.form-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.btn-form {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.btn-cancel {
+  background-color: var(--bg-subtle);
+  color: var(--text-main);
+  border: 2px solid var(--border-color);
+}
+
+.btn-save {
+  background-color: var(--color-secondary);
+  color: var(--text-inverse);
+  border: 2px solid var(--color-secondary);
+}
+
+/* =========================================================
+   Asistente Virtual Inferior (Pantallas 1 y 3)
+   ========================================================= */
+.assistant-bar {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.speech-bubble {
+  padding: 10px 16px;
+  border: 2px solid var(--color-accent);
+  border-radius: 20px;
+  background-color: var(--bg-subtle);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.bot-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent);
+  background-color: var(--bg-dominant);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   Foco Visible WCAG
+   ========================================================= */
+label:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-amber);
+  outline-offset: 2px;
+}
